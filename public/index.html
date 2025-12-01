@@ -1,0 +1,25 @@
+<html>
+    <head>
+        <title>Socket.IO Chat</title>
+    </head>
+    <body>
+        <input id="username" placeholder="Enter your username" autocomplete="off"/><br/>
+        <button onclick="message()">Send</button>
+        <ul id="messages"></ul>
+        <script src="/socket.io/socket.io.js"></script>
+        <script>
+            const socket = io();
+
+            function message() {
+                const username = document.getElementById("username").value;
+                socket.emit('User-message', username);
+            }
+
+            socket.on('User-message', function(msg) {
+                const li = document.createElement("li");
+                li.textContent = msg;
+                document.getElementById("messages").appendChild(li);
+            });
+        </script>
+    </body>
+</html>
